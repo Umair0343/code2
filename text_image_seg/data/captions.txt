@@ -1,0 +1,48 @@
+# Text Captions for Kidney Pathology Segmentation
+# Format: task_id|stain|caption
+#
+# Classes:
+#   0 = DT (Distal Tubule) - 10x magnification
+#   1 = PT (Proximal Tubule) - 10x magnification
+#   2 = CAP (Glomerular Capsule) - 5x magnification
+#   3 = TUFT (Glomerular Tuft) - 5x magnification
+#   4 = VES (Vessels/Arteries) - 10x magnification
+#   5 = PTC (Peritubular Capillaries) - 40x magnification
+#
+# Stains: HE, PAS, SIL, TRI
+
+# Distal Tubule (DT) - task_id=0, scale=10x
+0|HE|Distal tubule with HE stain at 10x magnification.
+0|PAS|Distal tubule with PAS stain at 10x magnification.
+0|SIL|Distal tubule with SIL stain at 10x magnification.
+0|TRI|Distal tubule with TRI stain at 10x magnification.
+
+# Proximal Tubule (PT) - task_id=1, scale=10x
+1|HE|Proximal tubule with HE stain at 10x magnification.
+1|PAS|Proximal tubule with PAS stain at 10x magnification.
+1|SIL|Proximal tubule with SIL stain at 10x magnification.
+1|TRI|Proximal tubule with TRI stain at 10x magnification.
+
+# Glomerular Capsule (CAP) - task_id=2, scale=5x
+2|HE|Glomerular capsule with HE stain at 5x magnification.
+2|PAS|Glomerular capsule with PAS stain at 5x magnification.
+2|SIL|Glomerular capsule with SIL stain at 5x magnification.
+2|TRI|Glomerular capsule with TRI stain at 5x magnification.
+
+# Glomerular Tuft (TUFT) - task_id=3, scale=5x
+3|HE|Glomerular tuft with HE stain at 5x magnification.
+3|PAS|Glomerular tuft with PAS stain at 5x magnification.
+3|SIL|Glomerular tuft with SIL stain at 5x magnification.
+3|TRI|Glomerular tuft with TRI stain at 5x magnification.
+
+# Vessels (VES) - task_id=4, scale=10x
+4|HE|Vessel with HE stain at 10x magnification.
+4|PAS|Vessel with PAS stain at 10x magnification.
+4|SIL|Vessel with SIL stain at 10x magnification.
+4|TRI|Vessel with TRI stain at 10x magnification.
+
+# Peritubular Capillaries (PTC) - task_id=5, scale=40x
+5|HE|Peritubular capillary with HE stain at 40x magnification.
+5|PAS|Peritubular capillary with PAS stain at 40x magnification.
+5|SIL|Peritubular capillary with SIL stain at 40x magnification.
+5|TRI|Peritubular capillary with TRI stain at 40x magnification.

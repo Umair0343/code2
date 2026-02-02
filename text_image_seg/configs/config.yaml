@@ -1,0 +1,115 @@
+# Text-Image Segmentation Configuration
+# For kidney tissue multi-class segmentation
+
+# Model Configuration
+model:
+  name: "TextImageUNet"
+  num_classes: 4  # DT, PT, CAP, TUFT (excluding VES, PTC)
+  num_scales: 2   # 5x (scale_id=0) and 10x (scale_id=1)
+  
+  # Text encoder settings
+  use_clip: true
+  text_embed_dim: 512  # CLIP ViT-B/32 output dimension
+  projection_dim: 768  # Projected dimension for fusion
+  pretrained_embeddings: "text_embeddings.pt"
+  freeze_text_encoder: true
+  
+  # Fusion settings
+  fusion_type: "cross_attention"  # Options: cross_attention, cosine, film, hybrid, none
+  
+  # Image encoder settings
+  base_channels: 32
+  encoder_layers: [32, 64, 128, 256]  # Channel progression
+
+# Data Configuration
+data:
+  train_csv: "train_list.csv"
+  val_csv: "val_list.csv"
+  
+  # Filter to 4 classes only
+  task_ids: [0, 1, 2, 3]  # DT, PT, CAP, TUFT
+  
+  # Task-Scale mapping
+  task_scale_map:
+    0: 1  # DT -> 10x
+    1: 1  # PT -> 10x
+    2: 0  # CAP -> 5x
+    3: 0  # TUFT -> 5x
+  
+  # Task names
+  task_names:
+    0: "distal_tubule"
+    1: "proximal_tubule"
+    2: "glomerular_capsule"
+    3: "glomerular_tuft"
+  
+  # Stain types
+  stains: ["HE", "PAS", "SIL", "TRI"]
+  
+  # Patching settings
+  patch_size: 512
+  original_size: 3000  # Original image size
+  foreground_threshold: 0.8  # Skip patches with >80% foreground
+  
+  # Normalization (ImageNet stats)
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+# Training Configuration
+training:
+  batch_size: 4
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  epochs: 100
+  
+  # Learning rate scheduler
+  scheduler: "cosine"
+  warmup_epochs: 5
+  min_lr: 0.000001
+  
+  # Loss weights
+  bce_weight: 1.0
+  dice_weight: 1.0
+  edge_weight: 1.0  # Weight for edge/boundary regions
+  
+  # Optimizer
+  optimizer: "adamw"
+  
+  # Gradient clipping
+  clip_grad: 1.0
+  
+  # Grouped batching (same task per batch like PrPSeg)
+  group_by_task: true
+
+# Augmentation Configuration
+augmentation:
+  # Geometric (already in MOTSDataset)
+  translate: [-0.2, 0.2]
+  rotate: [-180, 180]
+  shear: [-16, 16]
+  scale_x: [0.75, 1.5]
+  scale_y: [0.75, 1.5]
+  flip_lr: 0.5
+  
+  # Color (for stain robustness)
+  gamma: [0.5, 2.0]
+  brightness: [-0.1, 0.1]
+  hue_saturation: [-20, 20]
+  
+  # Noise
+  gaussian_blur: [0, 1.0]
+  gaussian_noise: [0, 0.1]
+
+# Validation Configuration
+validation:
+  val_frequency: 1  # Validate every N epochs
+  metrics: ["dice", "iou", "precision", "recall"]
+  save_best: true
+  early_stopping: 20  # Stop if no improvement for N epochs
+
+# Logging
+logging:
+  log_dir: "logs"
+  save_frequency: 10  # Save checkpoint every N epochs
+  tensorboard: true
+  print_frequency: 10  # Print every N batches
